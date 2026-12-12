@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
+import 'pokemon_detail_page.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -101,6 +103,16 @@ class _PokemonPageState extends State<PokemonPage> {
               return ListTile(
                 leading: CircleAvatar(child: Text('${index + 1}')),
                 title: Text(pokemon[index]),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (context) =>
+                          PokemonDetailPage(name: pokemon[index]),
+                    ),
+                  );
+                },
               );
             },
           );
